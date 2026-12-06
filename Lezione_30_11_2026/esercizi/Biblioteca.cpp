@@ -1,9 +1,16 @@
+// inclusione librerie
 #include "Biblioteca.h"
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
+//inizializzazione attributi static
+int materiali::codicepresente = 1;
+int utente::codiceutente = 1;
+
+//costruttore
 materiali::materiali(string titolo, int anno) : titolo(titolo), anno(anno)
 {
     this->codice = codicepresente;
@@ -11,6 +18,7 @@ materiali::materiali(string titolo, int anno) : titolo(titolo), anno(anno)
     presenza = true;
     contprestito = 0;
 }
+//getter
 string materiali::getTitolo() const
 {
     return titolo;
@@ -27,6 +35,10 @@ bool materiali::getPresenza() const
 {
     return presenza;
 }
+int materiali::getCont() const{
+    return contprestito;
+}
+//ritorna true se si può prestare
 bool materiali::Prestito()
 {
     if (presenza == true)
@@ -41,6 +53,26 @@ bool materiali::Prestito()
         return false;
     }
 }
+//ritorna true se effettua ritorno
+bool materiali::ritorno(){
+    if(presenza==false){
+        presenza=true;
+        cout <<"Ritorno effettuato" << endl;
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+
+//costruttori
+libri::libri(string titolo, int anno, string autore) : materiali(titolo, anno), autore(autore) {};
+riviste::riviste(string titolo, int anno, string autore) : materiali(titolo, anno), creatore(autore) {};
+DVD::DVD(string titolo, int anno, string autore) : materiali(titolo, anno), creatore(autore) {};
+e_book::e_book(string titolo, int anno, string autore) : materiali(titolo, anno), autore(autore) {};
+
+
+
 string libri::getAutore() const
 {
     return autore;
@@ -106,6 +138,7 @@ void e_book::stampainfo() const
     }
 }
 
+//costruttore
 utente::utente(string nome, string cognome) : nome(nome), cognome(cognome)
 {
     codice = codiceutente;
@@ -113,6 +146,7 @@ utente::utente(string nome, string cognome) : nome(nome), cognome(cognome)
     num_prestito = 0;
     tot_prestito = 0;
 }
+//getter
 string utente::getNome() const
 {
     return nome;
@@ -138,6 +172,7 @@ void utente::stampainfo() const
     cout << "Utente " << nome << " " << cognome << " con codice " << codice << " ha in presenza " << num_prestito << " materiali in prestito e in storia aveva prestato in tutto " << tot_prestito << " materiali" << endl;
 }
 
+//setter
 void utente::prestito()
 {
     num_prestito++;
@@ -154,11 +189,4 @@ void utente::ritorno()
     {
         num_prestito--;
     }
-}
-
-template<typename T>
-
-void Catalogo<T>::aggiunta(T material)
-{
-    materiale.push_back(material);
 }
